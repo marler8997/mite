@@ -1442,8 +1442,9 @@ const ChildProcess = struct {
         hwnd_msg_result: win32.LRESULT,
         read: win32.HANDLE,
     ) void {
+        // buffer outside loop so Debug/ReleaseSafe builds don't memset each iteration
+        var buffer: [64 * 1024]u8 = undefined;
         while (true) {
-            var buffer: [4096]u8 = undefined;
             var read_len: u32 = undefined;
             if (0 == win32.ReadFile(
                 read,
