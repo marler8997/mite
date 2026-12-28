@@ -2,7 +2,8 @@ pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
-    const vt = b.dependency("ghostty", .{}).module("ghostty-vt");
+    // ghostty sets these on its module explicitly, so it won't inherit ours
+    const vt = b.dependency("ghostty", .{ .target = target, .optimize = optimize }).module("ghostty-vt");
 
     const appicon_dep = b.dependency("appicon", .{});
     const x11_mod = if (b.lazyDependency("x11", .{})) |dep| dep.module("x11") else null;
